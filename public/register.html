@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up – InternBoard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="auth-layout">
+    <section class="auth-form-side">
+      <a href="index.html" class="logo logo-dark">Intern<span>Board</span></a>
+      <h1>Create your account</h1>
+      <p class="auth-subtitle">Start tracking your applications in one place.</p>
+
+      <div id="error-box" class="message message-error" role="alert" hidden></div>
+
+      <form id="register-form" novalidate>
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" required minlength="3" maxlength="30">
+        <small class="hint">3 to 30 characters: letters, numbers or underscore.</small>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="new-password" required minlength="8" maxlength="72">
+        <small class="hint">At least 8 characters.</small>
+
+        <label for="confirmPassword">Confirm password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required>
+
+        <button type="submit" class="btn btn-primary btn-full">Sign up</button>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+    </section>
+
+    <aside class="auth-info-side">
+      <h2>Your job hunt, organized.</h2>
+      <ul class="info-list">
+        <li><span aria-hidden="true">✓</span> One board for every application</li>
+        <li><span aria-hidden="true">✓</span> Drag cards as you move forward</li>
+        <li><span aria-hidden="true">✓</span> Deadlines and follow-ups highlighted</li>
+        <li><span aria-hidden="true">✓</span> Private: only you see your data</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

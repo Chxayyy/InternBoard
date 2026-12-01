@@ -1,1 +1,89 @@
-<h1>InternBoard works!</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InternBoard – Track every application in one place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">Intern<span>Board</span></a>
+    <nav aria-label="Main">
+      <a href="login.html" class="btn btn-ghost">Log in</a>
+      <a href="register.html" class="btn btn-primary">Sign up</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Every internship application. One board.</h1>
+        <p>Stop losing track of where you applied. InternBoard puts all your applications on a simple drag-and-drop board, so you always know what to do next.</p>
+        <div class="hero-actions">
+          <a href="register.html" class="btn btn-primary btn-large">Create a free account</a>
+          <a href="#features" class="btn btn-outline-light btn-large">See features</a>
+        </div>
+      </div>
+      <div class="hero-preview" aria-hidden="true">
+        <div class="preview-col">
+          <h2>Applied</h2>
+          <div class="preview-card">Shopify<small>Software Dev Intern</small></div>
+          <div class="preview-card">Ubisoft<small>QA Intern</small></div>
+        </div>
+        <div class="preview-col">
+          <h2>Interview</h2>
+          <div class="preview-card">Intact<small>Data Intern</small></div>
+        </div>
+        <div class="preview-col">
+          <h2>Offer</h2>
+          <div class="preview-card">Desjardins<small>Full Stack Intern</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <h2>Why students use InternBoard</h2>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">⇄</span>
+          <h3>Drag and drop</h3>
+          <p>Move an application from Applied to Interview with one drag. Your board updates instantly.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">⏰</span>
+          <h3>Never miss a deadline</h3>
+          <p>Cards with a close deadline or an overdue follow-up are highlighted, so nothing slips.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">⌕</span>
+          <h3>Find anything fast</h3>
+          <p>Search by company, role or source and filter your board in real time.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">🔒</span>
+          <h3>Private by default</h3>
+          <p>Your board is yours. Nobody else can see or change your applications.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="steps">
+      <h2>How it works</h2>
+      <ol class="step-list">
+        <li><strong>Create an account</strong> It takes less than a minute.</li>
+        <li><strong>Add your applications</strong> Company, role, link, deadline and notes.</li>
+        <li><strong>Move them as you progress</strong> From Saved to Offer, one drag at a time.</li>
+      </ol>
+      <a href="register.html" class="btn btn-primary btn-large">Get started</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>InternBoard · SOEN 287 project · Fall 2026</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,374 @@
+/* ===== Colors and base styles (Trusted Navy palette) ===== */
+:root {
+  --navy-900: #0b1f3a;
+  --navy-700: #16335c;
+  --teal: #3fb6a8;
+  --teal-dark: #2e9488;
+  --bg: #f6f8fb;
+  --white: #ffffff;
+  --text: #1c2b3a;
+  --muted: #5b6b7d;
+  --border: #d9e1ea;
+  --danger: #c0392b;
+  --success: #1e8e5a;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+a {
+  color: var(--teal-dark);
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--teal-dark);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--white);
+}
+
+.btn-outline-light {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.btn-large {
+  padding: 0.8rem 1.6rem;
+}
+
+.btn:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* ===== Header and footer ===== */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background: var(--navy-900);
+}
+
+.site-header nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--teal);
+}
+
+.site-footer {
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ===== Landing page ===== */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  padding: 4rem 5%;
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+  color: var(--white);
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: 2.6rem;
+  margin-top: 0;
+}
+
+.hero-text p {
+  color: #c9d6e6;
+  font-size: 1.1rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.hero-preview {
+  flex: 1;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.preview-col {
+  flex: 1;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius);
+}
+
+.preview-col h2 {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--teal);
+  text-transform: uppercase;
+}
+
+.preview-card {
+  margin-bottom: 0.5rem;
+  padding: 0.6rem;
+  background: var(--white);
+  color: var(--text);
+  border-left: 4px solid var(--teal);
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.preview-card small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.features,
+.steps {
+  padding: 3rem 5%;
+  text-align: center;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.feature-card {
+  padding: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+.feature-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: rgba(63, 182, 168, 0.15);
+  color: var(--teal-dark);
+  border-radius: 50%;
+  font-size: 1.2rem;
+}
+
+.feature-card p {
+  color: var(--muted);
+}
+
+.step-list {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding-left: 1.5rem;
+  text-align: left;
+}
+
+.step-list li {
+  margin-bottom: 1rem;
+}
+
+.step-list strong {
+  display: block;
+}
+
+/* ===== Phone width ===== */
+@media (max-width: 700px) {
+  .hero {
+    flex-direction: column;
+    padding: 2.5rem 5%;
+  }
+
+  .hero-text h1 {
+    font-size: 2rem;
+  }
+
+  .hero-preview {
+    width: 100%;
+  }
+
+  .site-header .btn {
+    padding: 0.5rem 0.8rem;
+  }
+}
+
+
+/* ===== Login and register pages ===== */
+.auth-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.auth-form-side {
+  flex: 1;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  background: var(--white);
+}
+
+.auth-info-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem;
+  background: linear-gradient(160deg, var(--navy-900), var(--navy-700));
+  color: var(--white);
+}
+
+.logo-dark {
+  color: var(--navy-900);
+}
+
+.auth-subtitle {
+  margin-top: -0.5rem;
+  color: var(--muted);
+}
+
+form label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 500;
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  background: var(--white);
+}
+
+.hint {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.auth-switch {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.info-list {
+  padding: 0;
+  list-style: none;
+  font-size: 1.05rem;
+}
+
+.info-list li {
+  margin-bottom: 1rem;
+}
+
+.info-list span {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-right: 0.6rem;
+  background: var(--teal);
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+/* Error and success messages */
+.message {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+}
+
+.message ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.message-error {
+  background: #fdecea;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+.message-success {
+  background: #e7f6ee;
+  border: 1px solid var(--success);
+  color: var(--success);
+}
+
+@media (max-width: 700px) {
+  .auth-layout {
+    flex-direction: column;
+  }
+
+  .auth-info-side {
+    padding: 2rem;
+  }
+}
