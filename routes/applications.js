@@ -3,13 +3,12 @@
 const express = require("express");
 const crypto = require("crypto");
 const { readJson, writeJson } = require("../utils/storage");
-const { validateApplication } = require("../utils/validate");
+const { validateApplication, STAGES } = require("../utils/validate");
 
 const router = express.Router();
 const APPS_FILE = "applications.json";
 
-// POST /api/applications : create a new application for the logged-in user
-// GET /api/applications  -> only the applications of the logged-in user
+// GET /api/applications: only the applications of the logged-in user
 router.get("/", (req, res, next) => {
   try {
     const apps = readJson(APPS_FILE);
@@ -19,6 +18,8 @@ router.get("/", (req, res, next) => {
     next(err);
   }
 });
+
+// POST /api/applications: create a new application for the logged-in user
 router.post("/", (req, res, next) => {
   try {
     const { errors, values } = validateApplication(req.body || {});
@@ -45,29 +46,7 @@ router.post("/", (req, res, next) => {
   }
 });
 
-module.exports = router;
-// DELETE /api/applications/:id  -> delete one of MY applications
-router.delete("/:id", (req, res, next) => {
-  try {
-    const apps = readJson(APPS_FILE);
-
-    // Same ownership check as PUT: id AND userId must match
-    const index = apps.findIndex(
-      (app) => app.id === req.params.id && app.userId === req.session.userId
-    );
-    if (index === -1) {
-      return res.status(404).json({ errors: ["Application not found."] });
-    }
-
-    apps.splice(index, 1); // remove 1 item at this position
-    writeJson(APPS_FILE, apps);
-
-    res.json({ message: "Application deleted." });
-  } catch (err) {
-    next(err);
-  }
-});
-// PUT /api/applications/:id: update one of applications
+// PUT /api/applications/:id: update one of MY applications
 router.put("/:id", (req, res, next) => {
   try {
     const apps = readJson(APPS_FILE);
@@ -99,3 +78,54 @@ router.put("/:id", (req, res, next) => {
     next(err);
   }
 });
+
+// PATCH /api/applications/:id/stage: only change the stage (used by drag and drop)
+router.patch("/:id/stage", (req, res, next) => {
+  try {
+    const body = req.body || {};
+    const stage = typeof body.stage === "string" ? body.stage : "";
+    if (!STAGES.includes(stage)) {
+      return res.status(400).json({ errors: ["Stage must be one of: " + STAGES.join(", ") + "."] });
+    }
+
+    const apps = readJson(APPS_FILE);
+    const index = apps.findIndex(
+      (app) => app.id === req.params.id && app.userId === req.session.userId
+    );
+    if (index === -1) {
+      return res.status(404).json({ errors: ["Application not found."] });
+    }
+
+    apps[index].stage = stage;
+    apps[index].updatedAt = new Date().toISOString();
+    writeJson(APPS_FILE, apps);
+
+    res.json(apps[index]);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// DELETE /api/applications/:id: delete one of MY applications
+router.delete("/:id", (req, res, next) => {
+  try {
+    const apps = readJson(APPS_FILE);
+
+    // Same ownership check as PUT: id AND userId must match
+    const index = apps.findIndex(
+      (app) => app.id === req.params.id && app.userId === req.session.userId
+    );
+    if (index === -1) {
+      return res.status(404).json({ errors: ["Application not found."] });
+    }
+
+    apps.splice(index, 1); // remove 1 item at this position
+    writeJson(APPS_FILE, apps);
+
+    res.json({ message: "Application deleted." });
+  } catch (err) {
+    next(err);
+  }
+});
+
+module.exports = router;

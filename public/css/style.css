@@ -558,3 +558,18 @@ dialog h2 {
 .btn-danger:hover {
   background: #fdecea;
 }
+
+
+/*  Drag and drop */
+.card[draggable="true"] {
+  cursor: grab;
+}
+
+.card.dragging {
+  opacity: 0.5;
+}
+
+.column.drag-over {
+  background: #d5efe9;
+  outline: 2px dashed var(--teal);
+}

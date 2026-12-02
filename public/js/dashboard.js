@@ -45,6 +45,18 @@ function createCard(app) {
   const card = document.createElement("article");
   card.className = "card";
   card.dataset.id = app.id;
+  card.draggable = true; // HTML5 drag and drop
+
+  // When the drag starts, remember which card is moving
+  card.addEventListener("dragstart", (event) => {
+    event.dataTransfer.setData("text/plain", app.id);
+    event.dataTransfer.effectAllowed = "move";
+    card.classList.add("dragging");
+  });
+
+  card.addEventListener("dragend", () => {
+    card.classList.remove("dragging");
+  });
 
   const title = document.createElement("h3");
   title.textContent = app.company;
@@ -143,6 +155,62 @@ async function loadApplications() {
 
 //  Add / edit form 
 // Asks for confirmation, then deletes the application on the server
+// Drag and drop
+// Each column accepts dropped cards
+function setupDropZones() {
+  document.querySelectorAll(".column").forEach((column) => {
+    // dragover must call preventDefault, otherwise the browser refuses the drop
+    column.addEventListener("dragover", (event) => {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "move";
+      column.classList.add("drag-over");
+    });
+
+    // remove the highlight only when the mouse really leaves the column
+    column.addEventListener("dragleave", (event) => {
+      if (!column.contains(event.relatedTarget)) {
+        column.classList.remove("drag-over");
+      }
+    });
+
+    column.addEventListener("drop", (event) => {
+      event.preventDefault();
+      column.classList.remove("drag-over");
+      const id = event.dataTransfer.getData("text/plain");
+      moveApplication(id, column.dataset.stage);
+    });
+  });
+}
+
+// Moves a card to a new stage: update the screen right away,
+// then save on the server. If the server says no, put the card back.
+async function moveApplication(id, newStage) {
+  const app = applications.find((a) => a.id === id);
+  if (!app || app.stage === newStage) return;
+
+  const oldStage = app.stage;
+  app.stage = newStage;
+  renderBoard();
+
+  const boardError = document.getElementById("board-error");
+  try {
+    const result = await api("/api/applications/" + id + "/stage", {
+      method: "PATCH",
+      body: JSON.stringify({ stage: newStage }),
+    });
+    if (result.ok) {
+      boardError.hidden = true;
+    } else {
+      app.stage = oldStage; // undo
+      renderBoard();
+      showMessages(boardError, result.data.errors || ["Could not move the application."]);
+    }
+  } catch (err) {
+    app.stage = oldStage; // undo
+    renderBoard();
+    showMessages(boardError, ["Could not reach the server. The card was moved back."]);
+  }
+}
 async function deleteApplication(app) {
   const sure = confirm(`Delete your application to ${app.company}? This cannot be undone.`);
   if (!sure) return;
@@ -270,5 +338,6 @@ document.getElementById("logout-btn").addEventListener("click", async () => {
   }
 });
 
+setupDropZones();
 loadUser();
 loadApplications();
