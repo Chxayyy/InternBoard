@@ -8,7 +8,17 @@ const { validateApplication } = require("../utils/validate");
 const router = express.Router();
 const APPS_FILE = "applications.json";
 
-// POST /api/applications  -> create a new application for the logged-in user
+// POST /api/applications : create a new application for the logged-in user
+// GET /api/applications  -> only the applications of the logged-in user
+router.get("/", (req, res, next) => {
+  try {
+    const apps = readJson(APPS_FILE);
+    const myApps = apps.filter((app) => app.userId === req.session.userId);
+    res.json(myApps);
+  } catch (err) {
+    next(err);
+  }
+});
 router.post("/", (req, res, next) => {
   try {
     const { errors, values } = validateApplication(req.body || {});

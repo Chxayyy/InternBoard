@@ -94,6 +94,29 @@ function renderBoard() {
       column.querySelector(".card-list").appendChild(createCard(app));
     }
   });
+
+  // Update the number shown next to each column title
+  document.querySelectorAll(".column").forEach((column) => {
+    const total = column.querySelectorAll(".card").length;
+    column.querySelector(".count").textContent = total;
+  });
+}
+
+// Gets the user's applications from the server and shows them
+async function loadApplications() {
+  const boardError = document.getElementById("board-error");
+  try {
+    const result = await api("/api/applications");
+    if (result.ok) {
+      applications = result.data;
+      boardError.hidden = true;
+      renderBoard();
+    } else {
+      showMessages(boardError, result.data.errors || ["Could not load your applications."]);
+    }
+  } catch (err) {
+    showMessages(boardError, ["Could not reach the server. Try reloading the page."]);
+  }
 }
 
 // Add form 
@@ -179,3 +202,4 @@ document.getElementById("logout-btn").addEventListener("click", async () => {
 });
 
 loadUser();
+loadApplications();

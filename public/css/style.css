@@ -509,3 +509,17 @@ dialog h2 {
     display: none;
   }
 }
+
+
+/*Column counts */
+.count {
+  display: inline-block;
+  min-width: 1.5rem;
+  margin-left: 0.3rem;
+  padding: 0 0.4rem;
+  background: var(--white);
+  border-radius: 999px;
+  color: var(--navy-700);
+  font-size: 0.8rem;
+  text-align: center;
+}
