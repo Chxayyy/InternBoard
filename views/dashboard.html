@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
   <header class="site-header">
     <a href="/dashboard" class="logo">Intern<span>Board</span></a>
@@ -24,7 +26,28 @@
       <button type="button" id="add-btn" class="btn btn-primary">+ Add application</button>
     </div>
 
+    <!-- Search and filter -->
+    <div class="filters">
+      <div>
+        <label for="search">Search</label>
+        <input type="search" id="search" placeholder="Company, role or source">
+      </div>
+      <div>
+        <label for="source-filter">Source</label>
+        <select id="source-filter">
+          <option value="">All sources</option>
+          <option>LinkedIn</option>
+          <option>Indeed</option>
+          <option>Company website</option>
+          <option>School job board</option>
+          <option>Referral</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+
     <div id="board-error" class="message message-error" role="alert" hidden></div>
+    <p id="no-results" class="no-results" role="status" hidden>No applications match your search.</p>
 
     <div class="board">
       <section class="column" data-stage="Saved">
@@ -114,4 +137,5 @@
 
   <script src="/js/dashboard.js"></script>
 </body>
+
 </html>

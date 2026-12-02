@@ -573,3 +573,78 @@ dialog h2 {
   background: #d5efe9;
   outline: 2px dashed var(--teal);
 }
+
+
+/* Search and filter */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.filters label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.filters input,
+.filters select {
+  margin-top: 0.25rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  background: var(--white);
+}
+
+.filters input {
+  width: 280px;
+  max-width: 100%;
+}
+
+.no-results {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (max-width: 700px) {
+  .filters > div,
+  .filters input,
+  .filters select {
+    width: 100%;
+  }
+}
+
+
+/* Badges */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.4rem;
+}
+
+.badge {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-danger {
+  background: #fdecea;
+  color: var(--danger);
+}
+
+.badge-warning {
+  background: #fff4e0;
+  color: #9a5b00;
+}
+
+.badge-info {
+  background: #e3f1fb;
+  color: #1d5f8c;
+}
