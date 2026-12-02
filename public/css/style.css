@@ -549,3 +549,12 @@ dialog h2 {
 .btn-small:focus-visible {
   outline: 3px solid var(--teal);
 }
+
+
+.btn-danger {
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: #fdecea;
+}

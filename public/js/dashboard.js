@@ -91,6 +91,14 @@ function createCard(app) {
   editBtn.addEventListener("click", () => openForm(app));
   actions.appendChild(editBtn);
 
+  const deleteBtn = document.createElement("button");
+  deleteBtn.type = "button";
+  deleteBtn.className = "btn-small btn-danger";
+  deleteBtn.textContent = "Delete";
+  deleteBtn.setAttribute("aria-label", "Delete " + app.company);
+  deleteBtn.addEventListener("click", () => deleteApplication(app));
+  actions.appendChild(deleteBtn);
+
   card.appendChild(actions);
 
   return card;
@@ -134,6 +142,25 @@ async function loadApplications() {
 }
 
 //  Add / edit form 
+// Asks for confirmation, then deletes the application on the server
+async function deleteApplication(app) {
+  const sure = confirm(`Delete your application to ${app.company}? This cannot be undone.`);
+  if (!sure) return;
+
+  const boardError = document.getElementById("board-error");
+  try {
+    const result = await api("/api/applications/" + app.id, { method: "DELETE" });
+    if (result.ok) {
+      applications = applications.filter((a) => a.id !== app.id);
+      boardError.hidden = true;
+      renderBoard();
+    } else {
+      showMessages(boardError, result.data.errors || ["Could not delete the application."]);
+    }
+  } catch (err) {
+    showMessages(boardError, ["Could not reach the server. Try again."]);
+  }
+}
 
 const dialog = document.getElementById("app-dialog");
 const form = document.getElementById("app-form");

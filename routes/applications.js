@@ -46,7 +46,28 @@ router.post("/", (req, res, next) => {
 });
 
 module.exports = router;
-// PUT /api/applications/:id  -> update one of MY applications
+// DELETE /api/applications/:id  -> delete one of MY applications
+router.delete("/:id", (req, res, next) => {
+  try {
+    const apps = readJson(APPS_FILE);
+
+    // Same ownership check as PUT: id AND userId must match
+    const index = apps.findIndex(
+      (app) => app.id === req.params.id && app.userId === req.session.userId
+    );
+    if (index === -1) {
+      return res.status(404).json({ errors: ["Application not found."] });
+    }
+
+    apps.splice(index, 1); // remove 1 item at this position
+    writeJson(APPS_FILE, apps);
+
+    res.json({ message: "Application deleted." });
+  } catch (err) {
+    next(err);
+  }
+});
+// PUT /api/applications/:id: update one of applications
 router.put("/:id", (req, res, next) => {
   try {
     const apps = readJson(APPS_FILE);
