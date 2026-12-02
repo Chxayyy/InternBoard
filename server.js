@@ -5,6 +5,7 @@ const express = require("express");
 const session = require("express-session");
 const path = require("path");
 const authRoutes = require("./routes/auth");
+const requireAuth = require("./middleware/requireAuth");
 
 // Stop right away if the secret is missing (never hard-code it)
 if (!process.env.SESSION_SECRET) {
@@ -35,6 +36,12 @@ app.use(
 
 // Serve the public files (HTML, CSS, JS) to everyone
 app.use(express.static(path.join(__dirname, "public")));
+
+// Protected dashboard page (only for logged-in users)
+app.get("/dashboard", requireAuth, (req, res) => {
+  res.set("Cache-Control", "no-store"); // don't show it from cache after logout
+  res.sendFile(path.join(__dirname, "views", "dashboard.html"));
+});
 
 // API routes
 app.use("/api", authRoutes);

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My board – InternBoard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="/dashboard" class="logo">Intern<span>Board</span></a>
+    <div class="user-area">
+      <span id="welcome">Logged in</span>
+      <button type="button" id="logout-btn" class="btn btn-outline-light">Log out</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <div class="toolbar">
+      <h1>My applications</h1>
+    </div>
+
+    <div id="board-error" class="message message-error" role="alert" hidden></div>
+  </main>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

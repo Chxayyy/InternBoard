@@ -61,8 +61,10 @@ a {
 }
 
 .btn-outline-light {
+  background: transparent;
   border-color: var(--white);
   color: var(--white);
+
 }
 
 .btn-large {
@@ -76,7 +78,7 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
-/* ===== Header and footer ===== */
+/* Header and footer */
 .site-header {
   display: flex;
   justify-content: space-between;
@@ -108,7 +110,7 @@ input:focus-visible {
   font-size: 0.9rem;
 }
 
-/* ===== Landing page ===== */
+/*Landing page */
 .hero {
   display: flex;
   align-items: center;
@@ -228,7 +230,7 @@ input:focus-visible {
   display: block;
 }
 
-/* ===== Phone width ===== */
+/* Phone width */
 @media (max-width: 700px) {
   .hero {
     flex-direction: column;
@@ -249,7 +251,7 @@ input:focus-visible {
 }
 
 
-/* ===== Login and register pages ===== */
+/* Login and register pages */
 .auth-layout {
   display: flex;
   min-height: 100vh;
@@ -371,4 +373,30 @@ form textarea {
   .auth-info-side {
     padding: 2rem;
   }
+}
+
+
+/* Dashboard */
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #c9d6e6;
+}
+
+.dashboard {
+  padding: 1.5rem 3%;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.toolbar h1 {
+  margin: 0;
+  font-size: 1.6rem;
 }
