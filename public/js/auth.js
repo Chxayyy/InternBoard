@@ -1,5 +1,3 @@
-// Front-end code for the register and login pages.
-
 // Shows a list of error messages in the error box (textContent = safe, no HTML injection)
 function showErrors(messages) {
   const box = document.getElementById("error-box");
@@ -34,7 +32,7 @@ async function postJson(url, payload) {
   return { ok: response.ok, data };
 }
 
-// ===== Register page =====
+// Register page 
 const registerForm = document.getElementById("register-form");
 
 if (registerForm) {
@@ -68,6 +66,43 @@ if (registerForm) {
         window.location.href = "login.html?registered=1";
       } else {
         showErrors(result.data.errors || ["Could not create the account."]);
+      }
+    } catch (err) {
+      showErrors(["Could not reach the server. Check your connection and try again."]);
+    }
+  });
+}
+
+// Login page
+const loginForm = document.getElementById("login-form");
+
+if (loginForm) {
+  // Coming from the register page? Show a success message.
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("registered") === "1") {
+    const successBox = document.getElementById("success-box");
+    successBox.textContent = "Account created! You can now log in.";
+    successBox.hidden = false;
+  }
+
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    hideErrors();
+
+    const username = loginForm.username.value.trim();
+    const password = loginForm.password.value;
+
+    if (!username || !password) {
+      showErrors(["Please enter your username and password."]);
+      return;
+    }
+
+    try {
+      const result = await postJson("/api/login", { username, password });
+      if (result.ok) {
+        window.location.href = "/dashboard";
+      } else {
+        showErrors(result.data.errors || ["Could not log in."]);
       }
     } catch (err) {
       showErrors(["Could not reach the server. Check your connection and try again."]);

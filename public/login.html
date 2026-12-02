@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in – InternBoard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="auth-layout">
+    <section class="auth-form-side">
+      <a href="index.html" class="logo logo-dark">Intern<span>Board</span></a>
+      <h1>Welcome back</h1>
+      <p class="auth-subtitle">Log in to see your board.</p>
+
+      <div id="success-box" class="message message-success" role="status" hidden></div>
+      <div id="error-box" class="message message-error" role="alert" hidden></div>
+
+      <form id="login-form" novalidate>
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+        <button type="submit" class="btn btn-primary btn-full">Log in</button>
+      </form>
+
+      <p class="auth-switch">New here? <a href="register.html">Create an account</a></p>
+    </section>
+
+    <aside class="auth-info-side">
+      <h2>Pick up where you left off.</h2>
+      <ul class="info-list">
+        <li><span aria-hidden="true">✓</span> See what needs a follow-up today</li>
+        <li><span aria-hidden="true">✓</span> Update a stage with one drag</li>
+        <li><span aria-hidden="true">✓</span> Search all your applications</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
