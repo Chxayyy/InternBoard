@@ -1,3 +1,5 @@
+let applications = []; // the user's applications, kept in memory
+
 // Calls the API and returns { ok, data }. If the session expired, go back to login.
 async function api(url, options = {}) {
   const response = await fetch(url, {
@@ -30,7 +32,132 @@ function showMessages(box, messages) {
   box.hidden = false;
 }
 
-//User and logout
+// 
+function formatDate(text) {
+  const date = new Date(text + "T00:00:00");
+  return date.toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" });
+}
+
+// Board 
+
+// Builds the HTML element for one card (all user text goes through textContent)
+function createCard(app) {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.dataset.id = app.id;
+
+  const title = document.createElement("h3");
+  title.textContent = app.company;
+  card.appendChild(title);
+
+  const role = document.createElement("p");
+  role.className = "card-role";
+  role.textContent = app.role;
+  card.appendChild(role);
+
+  if (app.source) {
+    const source = document.createElement("p");
+    source.className = "card-meta";
+    source.textContent = "Source: " + app.source;
+    card.appendChild(source);
+  }
+
+  if (app.deadline) {
+    const deadline = document.createElement("p");
+    deadline.className = "card-meta";
+    deadline.textContent = "Deadline: " + formatDate(app.deadline);
+    card.appendChild(deadline);
+  }
+
+  if (app.link) {
+    const link = document.createElement("a");
+    link.href = app.link;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "card-link";
+    link.textContent = "View posting ↗";
+    card.appendChild(link);
+  }
+
+  return card;
+}
+
+// Empties every column, then puts each application in the column of its stage
+function renderBoard() {
+  document.querySelectorAll(".column").forEach((column) => {
+    column.querySelector(".card-list").textContent = "";
+  });
+
+  applications.forEach((app) => {
+    const column = document.querySelector(`.column[data-stage="${app.stage}"]`);
+    if (column) {
+      column.querySelector(".card-list").appendChild(createCard(app));
+    }
+  });
+}
+
+// Add form 
+
+const dialog = document.getElementById("app-dialog");
+const form = document.getElementById("app-form");
+const formErrors = document.getElementById("form-errors");
+
+document.getElementById("add-btn").addEventListener("click", () => {
+  form.reset();
+  formErrors.hidden = true;
+  dialog.showModal();
+  form.company.focus();
+});
+
+document.getElementById("cancel-btn").addEventListener("click", () => {
+  dialog.close();
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  formErrors.hidden = true;
+
+  const payload = {
+    company: form.company.value.trim(),
+    role: form.role.value.trim(),
+    stage: form.stage.value,
+    source: form.source.value,
+    link: form.link.value.trim(),
+    deadline: form.deadline.value,
+    followUp: form.followUp.value,
+    notes: form.notes.value.trim(),
+  };
+
+  // Quick checks in the browser (the server checks everything again)
+  const errors = [];
+  if (!payload.company) errors.push("Company is required.");
+  if (!payload.role) errors.push("Role is required.");
+  if (payload.link && !/^https?:\/\//i.test(payload.link)) {
+    errors.push("Link must start with http:// or https://");
+  }
+  if (errors.length > 0) {
+    showMessages(formErrors, errors);
+    return;
+  }
+
+  try {
+    const result = await api("/api/applications", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+    if (result.ok) {
+      applications.push(result.data);
+      renderBoard();
+      dialog.close();
+    } else {
+      showMessages(formErrors, result.data.errors || ["Could not save the application."]);
+    }
+  } catch (err) {
+    showMessages(formErrors, ["Could not reach the server. Try again."]);
+  }
+});
+
+// User and logout 
 
 async function loadUser() {
   try {

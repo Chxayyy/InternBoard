@@ -6,6 +6,7 @@ const session = require("express-session");
 const path = require("path");
 const authRoutes = require("./routes/auth");
 const requireAuth = require("./middleware/requireAuth");
+const applicationRoutes = require("./routes/applications");
 
 // Stop right away if the secret is missing (never hard-code it)
 if (!process.env.SESSION_SECRET) {
@@ -45,6 +46,7 @@ app.get("/dashboard", requireAuth, (req, res) => {
 
 // API routes
 app.use("/api", authRoutes);
+app.use("/api/applications", requireAuth, applicationRoutes);
 
 // Unknown API route -> 404 in JSON
 app.use("/api", (req, res) => {

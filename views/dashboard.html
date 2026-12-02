@@ -21,10 +21,96 @@
   <main class="dashboard">
     <div class="toolbar">
       <h1>My applications</h1>
+      <button type="button" id="add-btn" class="btn btn-primary">+ Add application</button>
     </div>
 
     <div id="board-error" class="message message-error" role="alert" hidden></div>
+
+    <div class="board">
+      <section class="column" data-stage="Saved">
+        <h2>Saved</h2>
+        <div class="card-list"></div>
+      </section>
+      <section class="column" data-stage="Applied">
+        <h2>Applied</h2>
+        <div class="card-list"></div>
+      </section>
+      <section class="column" data-stage="Interview">
+        <h2>Interview</h2>
+        <div class="card-list"></div>
+      </section>
+      <section class="column" data-stage="Offer">
+        <h2>Offer</h2>
+        <div class="card-list"></div>
+      </section>
+      <section class="column" data-stage="Rejected">
+        <h2>Rejected</h2>
+        <div class="card-list"></div>
+      </section>
+    </div>
   </main>
+
+  <!-- Pop-up form to add an application -->
+  <dialog id="app-dialog" aria-labelledby="dialog-title">
+    <form id="app-form" novalidate>
+      <h2 id="dialog-title">Add application</h2>
+      <div id="form-errors" class="message message-error" role="alert" hidden></div>
+
+      <div class="form-grid">
+        <div>
+          <label for="company">Company *</label>
+          <input type="text" id="company" name="company" required maxlength="100">
+        </div>
+        <div>
+          <label for="role">Role *</label>
+          <input type="text" id="role" name="role" required maxlength="100">
+        </div>
+        <div>
+          <label for="stage">Stage</label>
+          <select id="stage" name="stage">
+            <option>Saved</option>
+            <option>Applied</option>
+            <option>Interview</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+          </select>
+        </div>
+        <div>
+          <label for="source">Source</label>
+          <select id="source" name="source">
+            <option value="">Choose...</option>
+            <option>LinkedIn</option>
+            <option>Indeed</option>
+            <option>Company website</option>
+            <option>School job board</option>
+            <option>Referral</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="full-width">
+          <label for="link">Link to the posting</label>
+          <input type="url" id="link" name="link" maxlength="500" placeholder="https://...">
+        </div>
+        <div>
+          <label for="deadline">Deadline</label>
+          <input type="date" id="deadline" name="deadline">
+        </div>
+        <div>
+          <label for="followUp">Follow-up date</label>
+          <input type="date" id="followUp" name="followUp">
+        </div>
+        <div class="full-width">
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" rows="3" maxlength="1000"></textarea>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" id="cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="/js/dashboard.js"></script>
 </body>

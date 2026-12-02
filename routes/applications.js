@@ -1,0 +1,38 @@
+// Routes for job applications. Every route here is protected by requireAuth
+// (see server.js), so req.session.userId always exists.
+const express = require("express");
+const crypto = require("crypto");
+const { readJson, writeJson } = require("../utils/storage");
+const { validateApplication } = require("../utils/validate");
+
+const router = express.Router();
+const APPS_FILE = "applications.json";
+
+// POST /api/applications  -> create a new application for the logged-in user
+router.post("/", (req, res, next) => {
+  try {
+    const { errors, values } = validateApplication(req.body || {});
+    if (errors.length > 0) {
+      return res.status(400).json({ errors });
+    }
+
+    const now = new Date().toISOString();
+    const newApp = {
+      id: crypto.randomUUID(),
+      userId: req.session.userId, // owner = the logged-in user, never taken from the form
+      ...values,
+      createdAt: now,
+      updatedAt: now,
+    };
+
+    const apps = readJson(APPS_FILE);
+    apps.push(newApp);
+    writeJson(APPS_FILE, apps);
+
+    res.status(201).json(newApp);
+  } catch (err) {
+    next(err);
+  }
+});
+
+module.exports = router;
