@@ -1,4 +1,5 @@
 let applications = []; // the user's applications, kept in memory
+let editingId = null; // id of the application being edited (null = adding a new one)
 
 // Calls the API and returns { ok, data }. If the session expired, go back to login.
 async function api(url, options = {}) {
@@ -32,13 +33,12 @@ function showMessages(box, messages) {
   box.hidden = false;
 }
 
-// 
 function formatDate(text) {
   const date = new Date(text + "T00:00:00");
   return date.toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" });
 }
 
-// Board 
+//  Board 
 
 // Builds the HTML element for one card (all user text goes through textContent)
 function createCard(app) {
@@ -78,6 +78,20 @@ function createCard(app) {
     link.textContent = "View posting ↗";
     card.appendChild(link);
   }
+
+  // Buttons at the bottom of the card
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
+
+  const editBtn = document.createElement("button");
+  editBtn.type = "button";
+  editBtn.className = "btn-small";
+  editBtn.textContent = "Edit";
+  editBtn.setAttribute("aria-label", "Edit " + app.company);
+  editBtn.addEventListener("click", () => openForm(app));
+  actions.appendChild(editBtn);
+
+  card.appendChild(actions);
 
   return card;
 }
@@ -119,18 +133,39 @@ async function loadApplications() {
   }
 }
 
-// Add form 
+//  Add / edit form 
 
 const dialog = document.getElementById("app-dialog");
 const form = document.getElementById("app-form");
 const formErrors = document.getElementById("form-errors");
+const dialogTitle = document.getElementById("dialog-title");
 
-document.getElementById("add-btn").addEventListener("click", () => {
+// Opens the form. With an application = edit mode, without = add mode.
+function openForm(app) {
   form.reset();
   formErrors.hidden = true;
+
+  if (app) {
+    editingId = app.id;
+    dialogTitle.textContent = "Edit application";
+    form.company.value = app.company;
+    form.role.value = app.role;
+    form.stage.value = app.stage;
+    form.source.value = app.source;
+    form.link.value = app.link;
+    form.deadline.value = app.deadline;
+    form.followUp.value = app.followUp;
+    form.notes.value = app.notes;
+  } else {
+    editingId = null;
+    dialogTitle.textContent = "Add application";
+  }
+
   dialog.showModal();
   form.company.focus();
-});
+}
+
+document.getElementById("add-btn").addEventListener("click", () => openForm(null));
 
 document.getElementById("cancel-btn").addEventListener("click", () => {
   dialog.close();
@@ -164,12 +199,19 @@ form.addEventListener("submit", async (event) => {
   }
 
   try {
-    const result = await api("/api/applications", {
-      method: "POST",
-      body: JSON.stringify(payload),
-    });
+    // Edit mode: PUT /api/applications/:id, add mode -> POST /api/applications
+    const url = editingId ? "/api/applications/" + editingId : "/api/applications";
+    const method = editingId ? "PUT" : "POST";
+
+    const result = await api(url, { method, body: JSON.stringify(payload) });
+
     if (result.ok) {
-      applications.push(result.data);
+      if (editingId) {
+        // replace the old version in the array
+        applications = applications.map((app) => (app.id === editingId ? result.data : app));
+      } else {
+        applications.push(result.data);
+      }
       renderBoard();
       dialog.close();
     } else {

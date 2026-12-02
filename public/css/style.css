@@ -523,3 +523,29 @@ dialog h2 {
   font-size: 0.8rem;
   text-align: center;
 }
+
+
+/* Card buttons */
+.card-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.btn-small {
+  padding: 0.25rem 0.7rem;
+  background: #e9eef5;
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.btn-small:hover {
+  background: #d9e1ea;
+}
+
+.btn-small:focus-visible {
+  outline: 3px solid var(--teal);
+}

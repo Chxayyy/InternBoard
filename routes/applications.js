@@ -46,3 +46,35 @@ router.post("/", (req, res, next) => {
 });
 
 module.exports = router;
+// PUT /api/applications/:id  -> update one of MY applications
+router.put("/:id", (req, res, next) => {
+  try {
+    const apps = readJson(APPS_FILE);
+
+    // Look for an application with this id AND owned by the logged-in user.
+    // If it belongs to someone else, we answer 404 as if it did not exist.
+    const index = apps.findIndex(
+      (app) => app.id === req.params.id && app.userId === req.session.userId
+    );
+    if (index === -1) {
+      return res.status(404).json({ errors: ["Application not found."] });
+    }
+
+    const { errors, values } = validateApplication(req.body || {});
+    if (errors.length > 0) {
+      return res.status(400).json({ errors });
+    }
+
+    // Keep id, userId and createdAt; replace the editable fields
+    apps[index] = {
+      ...apps[index],
+      ...values,
+      updatedAt: new Date().toISOString(),
+    };
+    writeJson(APPS_FILE, apps);
+
+    res.json(apps[index]);
+  } catch (err) {
+    next(err);
+  }
+});
