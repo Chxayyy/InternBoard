@@ -220,9 +220,29 @@ function renderBoard() {
         const total = column.querySelectorAll(".card").length;
         column.querySelector(".count").textContent = total;
     });
+
+    updateStats();
 }
 
 // Gets the user's applications from the server and shows them
+//  Stats 
+
+// Updates the stats panel (always uses ALL applications, not only the filtered ones)
+function updateStats() {
+    const countStage = (stage) => applications.filter((app) => app.stage === stage).length;
+
+    const total = applications.length;
+    const sent = total - countStage("Saved"); // everything except Saved was actually sent
+    const interviews = countStage("Interview") + countStage("Offer"); // an offer means you had an interview
+    const offers = countStage("Offer");
+    const rate = sent === 0 ? 0 : Math.round((interviews / sent) * 100);
+
+    document.getElementById("stat-total").textContent = total;
+    document.getElementById("stat-sent").textContent = sent;
+    document.getElementById("stat-interviews").textContent = interviews;
+    document.getElementById("stat-offers").textContent = offers;
+    document.getElementById("stat-rate").textContent = rate + "%";
+}
 async function loadApplications() {
     const boardError = document.getElementById("board-error");
     try {
