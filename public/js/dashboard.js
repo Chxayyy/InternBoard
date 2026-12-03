@@ -145,7 +145,26 @@ function createCard(app) {
         link.textContent = "View posting ↗";
         card.appendChild(link);
     }
+    // Stage history (only if the card has moved at least once)
+    if (Array.isArray(app.history) && app.history.length > 1) {
+        const details = document.createElement("details");
+        details.className = "history";
 
+        const summary = document.createElement("summary");
+        summary.textContent = "History (" + app.history.length + ")";
+        details.appendChild(summary);
+
+        const list = document.createElement("ol");
+        app.history.forEach((entry) => {
+            const item = document.createElement("li");
+            const when = new Date(entry.date).toLocaleDateString("en-CA", { month: "short", day: "numeric" });
+            item.textContent = entry.stage + " · " + when;
+            list.appendChild(item);
+        });
+        details.appendChild(list);
+
+        card.appendChild(details);
+    }
     // Buttons at the bottom of the card
     const actions = document.createElement("div");
     actions.className = "card-actions";
@@ -363,6 +382,9 @@ async function moveApplication(id, newStage) {
             body: JSON.stringify({ stage: newStage }),
         });
         if (result.ok) {
+            // use the server's version (it has the new history entry)
+            applications = applications.map((a) => (a.id === id ? result.data : a));
+            renderBoard();
             boardError.hidden = true;
         } else {
             app.stage = oldStage; // undo

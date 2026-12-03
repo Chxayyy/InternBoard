@@ -727,3 +727,19 @@ dialog h2 {
   border: 1px solid #1d5f8c;
   color: #1d5f8c;
 }
+
+/*  Stage history  */
+.history {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.history summary {
+  cursor: pointer;
+}
+
+.history ol {
+  margin: 0.3rem 0 0;
+  padding-left: 1.2rem;
+}

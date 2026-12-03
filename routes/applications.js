@@ -8,6 +8,14 @@ const { validateApplication, STAGES } = require("../utils/validate");
 const router = express.Router();
 const APPS_FILE = "applications.json";
 
+// Adds one entry to an application's stage history (old records may not have one yet)
+function addHistory(app, stage) {
+  if (!Array.isArray(app.history)) {
+    app.history = [];
+  }
+  app.history.push({ stage: stage, date: new Date().toISOString() });
+}
+
 // GET /api/applications: only the applications of the logged-in user
 router.get("/", (req, res, next) => {
   try {
@@ -34,6 +42,7 @@ router.post("/", (req, res, next) => {
       ...values,
       createdAt: now,
       updatedAt: now,
+      history: [{ stage: values.stage, date: now }], // first entry = starting stage
     };
 
     const apps = readJson(APPS_FILE);
@@ -65,7 +74,12 @@ router.put("/:id", (req, res, next) => {
       return res.status(400).json({ errors });
     }
 
-    // Keep id, userId and createdAt; replace the editable fields
+    // If the stage changed in the form, remember it in the history
+    if (values.stage !== apps[index].stage) {
+      addHistory(apps[index], values.stage);
+    }
+
+    // Keep id, userId, createdAt and history; replace the editable fields
     apps[index] = {
       ...apps[index],
       ...values,
@@ -96,6 +110,9 @@ router.patch("/:id/stage", (req, res, next) => {
       return res.status(404).json({ errors: ["Application not found."] });
     }
 
+    if (stage !== apps[index].stage) {
+      addHistory(apps[index], stage);
+    }
     apps[index].stage = stage;
     apps[index].updatedAt = new Date().toISOString();
     writeJson(APPS_FILE, apps);
