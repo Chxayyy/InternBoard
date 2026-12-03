@@ -23,7 +23,10 @@
   <main class="dashboard">
     <div class="toolbar">
       <h1>My applications</h1>
-      <button type="button" id="add-btn" class="btn btn-primary">+ Add application</button>
+      <div class="toolbar-actions">
+        <button type="button" id="notify-btn" class="btn btn-secondary">🔔 Enable reminders</button>
+        <button type="button" id="add-btn" class="btn btn-primary">+ Add application</button>
+      </div>
     </div>
 
     <!-- Search and filter -->
@@ -70,6 +73,7 @@
     </div>
 
     <div id="board-error" class="message message-error" role="alert" hidden></div>
+    <div id="reminders" class="message message-info" role="status" hidden></div>
     <p id="no-results" class="no-results" role="status" hidden>No applications match your search.</p>
 
     <div class="board">

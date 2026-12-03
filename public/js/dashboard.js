@@ -225,8 +225,65 @@ function renderBoard() {
 }
 
 // Gets the user's applications from the server and shows them
-//  Stats 
+// Reminders
+// Lists the applications that need attention, for example "Shopify (due today)"
+function getReminderLines() {
+    const lines = [];
+    applications.forEach((app) => {
+        const badges = getBadges(app);
+        if (badges.length > 0) {
+            const labels = badges.map((b) => b.text.toLowerCase()).join(", ");
+            lines.push(app.company + " (" + labels + ")");
+        }
+    });
+    return lines;
+}
 
+// Shows the reminders on the page, and as a browser notification if allowed
+function showReminders() {
+    const lines = getReminderLines();
+    const box = document.getElementById("reminders");
+
+    if (lines.length === 0) {
+        box.hidden = true;
+        return;
+    }
+
+    box.textContent = "Reminders: " + lines.join(" · ");
+    box.hidden = false;
+
+    // Browser notification (only if the user clicked "Enable reminders" and said yes)
+    if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("InternBoard reminders", {
+            body: lines.length + " application(s) need attention: " + lines.join(", "),
+        });
+    }
+}
+
+// Updates the reminders button depending on the browser permission
+function updateNotifyButton() {
+    const button = document.getElementById("notify-btn");
+    if (!("Notification" in window)) {
+        button.hidden = true; // this browser does not support notifications
+    } else if (Notification.permission === "granted") {
+        button.textContent = "🔔 Reminders on";
+        button.disabled = true;
+    } else if (Notification.permission === "denied") {
+        button.textContent = "🔕 Reminders blocked";
+        button.disabled = true;
+    }
+}
+
+// The browser only allows asking for permission after a click
+document.getElementById("notify-btn").addEventListener("click", async () => {
+    const permission = await Notification.requestPermission();
+    updateNotifyButton();
+    if (permission === "granted") {
+        showReminders();
+    }
+});
+
+//  Stats 
 // Updates the stats panel (always uses ALL applications, not only the filtered ones)
 function updateStats() {
     const countStage = (stage) => applications.filter((app) => app.stage === stage).length;
@@ -251,6 +308,7 @@ async function loadApplications() {
             applications = result.data;
             boardError.hidden = true;
             renderBoard();
+            showReminders(); // once, when the dashboard opens
         } else {
             showMessages(boardError, result.data.errors || ["Could not load your applications."]);
         }
@@ -462,5 +520,6 @@ document.getElementById("logout-btn").addEventListener("click", async () => {
 });
 
 setupDropZones();
+updateNotifyButton();
 loadUser();
 loadApplications();
