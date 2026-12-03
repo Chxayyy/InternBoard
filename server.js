@@ -15,6 +15,7 @@ if (!process.env.SESSION_SECRET) {
 }
 
 const app = express();
+app.disable("x-powered-by"); // don't tell attackers which framework we use
 const PORT = process.env.PORT || 3000;
 
 // Read JSON bodies sent by fetch() (limit size so huge requests are refused)
