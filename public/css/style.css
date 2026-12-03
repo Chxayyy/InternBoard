@@ -683,3 +683,28 @@ dialog h2 {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+
+/* Deadline parser*/
+.parser {
+  margin-bottom: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.parser summary {
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.parser .btn {
+  margin-top: 0.5rem;
+}
+
+.parse-status {
+  margin: 0.5rem 0 0;
+  color: var(--teal-dark);
+  font-size: 0.9rem;
+}

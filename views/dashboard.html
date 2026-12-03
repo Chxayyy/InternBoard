@@ -101,7 +101,15 @@
     <form id="app-form" novalidate>
       <h2 id="dialog-title">Add application</h2>
       <div id="form-errors" class="message message-error" role="alert" hidden></div>
-
+      <!-- Optional helper: paste the job posting to find the deadline -->
+      <details class="parser">
+        <summary>Paste a job posting to find the deadline</summary>
+        <label for="posting-text">Job posting text</label>
+        <textarea id="posting-text" rows="4" maxlength="10000"
+          placeholder="Paste the full job description here..."></textarea>
+        <button type="button" id="parse-btn" class="btn btn-secondary">Find deadline</button>
+        <p id="parse-status" class="parse-status" role="status"></p>
+      </details>
       <div class="form-grid">
         <div>
           <label for="company">Company *</label>
@@ -158,6 +166,7 @@
     </form>
   </dialog>
 
+  <script src="/js/deadline-parser.js"></script>
   <script src="/js/dashboard.js"></script>
 </body>
 

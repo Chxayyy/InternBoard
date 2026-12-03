@@ -345,6 +345,8 @@ const dialogTitle = document.getElementById("dialog-title");
 function openForm(app) {
     form.reset();
     formErrors.hidden = true;
+    document.getElementById("parse-status").textContent = "";
+    document.querySelector(".parser").open = false;
 
     if (app) {
         editingId = app.id;
@@ -367,6 +369,21 @@ function openForm(app) {
 }
 
 document.getElementById("add-btn").addEventListener("click", () => openForm(null));
+
+// "Find deadline" button: reads the pasted posting and fills the deadline field
+document.getElementById("parse-btn").addEventListener("click", () => {
+    const text = document.getElementById("posting-text").value;
+    const status = document.getElementById("parse-status");
+    const deadline = parseDeadline(text); // from deadline-parser.js
+
+    if (deadline) {
+        form.deadline.value = deadline;
+        status.textContent = "Found " + formatDate(deadline) + ". Check that it is right before saving.";
+        form.deadline.focus();
+    } else {
+        status.textContent = "No date found. Please enter the deadline yourself.";
+    }
+});
 
 document.getElementById("cancel-btn").addEventListener("click", () => {
     dialog.close();
