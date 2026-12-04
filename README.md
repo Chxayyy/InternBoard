@@ -27,7 +27,7 @@ Built for **SOEN 287 – Web Programming** (Fall 2026), Concordia University.
 - **Public landing page** that any visitor can see without logging in
 - **Registration and login** with hashed passwords (never stored in plain text)
 - **Protected dashboard**: only signed-in users can open it
-- **Full CRUD** on job applications (company, role, source, link, deadline, follow-up date, notes)
+- **Informations** on job applications (company, role, source, link, deadline, follow-up date, notes)
 - **Drag-and-drop board** with five stages: Saved, Applied, Interview, Offer, Rejected (saved on the server, rolled back if the save fails)
 - **Live search and filter** by company, role or source
 - **Deadline badges**: Overdue, Due today, Due soon and Follow up
